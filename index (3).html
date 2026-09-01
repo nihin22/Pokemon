@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Should I Evolve This Pokémon?</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="app-bg"></div>
+    <div class="main-container">
+        <header class="app-header">
+            <h1>⚡ Should I Evolve This Pokémon? ⚡</h1>
+            <p>Compare stats, types, and evolution paths before you evolve!</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="pokemonSearch" placeholder="Search Pokémon (e.g. Pikachu, Bulbasaur)..." list="pokemonList" autocomplete="off">
+                <datalist id="pokemonList"></datalist>
+                <button id="analyzeBtn">Analyze</button>
+            </div>
+        </div>
+
+        <div id="resultContainer" class="result-container hidden">
+            <div class="cards-grid">
+                <!-- Current Pokémon Card -->
+                <div class="poke-card" id="currentCard">
+                    <div class="card-top">
+                        <span class="card-label">Current</span>
+                        <span class="type-badge" id="currTypeBadge"></span>
+                    </div>
+                    <div class="image-box">
+                        <img id="currImg" src="" alt="Current Pokémon">
+                    </div>
+                    <h2 id="currName"></h2>
+                    <div class="stats-box" id="currStats"></div>
+                </div>
+
+                <!-- VS Divider -->
+                <div class="vs-divider">
+                    <div class="vs-badge">VS</div>
+                </div>
+
+                <!-- Evolved Pokémon Card -->
+                <div class="poke-card" id="evolutionCard">
+                    <div class="card-top">
+                        <span class="card-label">Evolved Form</span>
+                        <span class="type-badge" id="evoTypeBadge"></span>
+                    </div>
+                    <div class="image-box">
+                        <img id="evoImg" src="" alt="Evolved Pokémon">
+                    </div>
+                    <h2 id="evoName"></h2>
+                    <div class="stats-box" id="evoStats"></div>
+                </div>
+            </div>
+
+            <div class="verdict-card" id="verdictBox">
+                <h3 id="verdictTitle">Verdict</h3>
+                <p id="verdictText"></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
